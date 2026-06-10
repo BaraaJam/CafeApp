@@ -44,14 +44,12 @@ public class CafeApp {
 
             boolean isMember = loyalty.equalsIgnoreCase("yes");
 
-            double subTotal = calculateSubtotal(unitPrice, itemQuantity);
-            double discount = calculateDiscount(subTotal, isMember);
-            double vat = calculateVAT(subTotal, discount);
-            double total = subTotal - discount + vat;
+            Order currentOrder = new Order(customerName, customerLastName, itemName, itemQuantity, unitPrice, isMember);
 
-            dailyTotalRevenue = dailyTotalRevenue + total;
+            currentOrder.printReceipt();
 
-            printReceipt(customerName, customerLastName, itemName, itemQuantity, subTotal, discount, vat, total);
+            dailyTotalRevenue += currentOrder.getTotal();
+
         }
 
         printEndReport(dailyTotalCustomers, dailyTotalRevenue);
@@ -121,45 +119,6 @@ public class CafeApp {
             }
 
         }
-    }
-
-    private static double calculateSubtotal(double unitPrice,int itemQuantity){
-        return unitPrice * itemQuantity;
-    }
-
-    private static double calculateDiscount(double subtotal,boolean isMember){
-        if (isMember){
-            return subtotal * 0.15;
-        } else if (subtotal > 150){
-            return subtotal * 0.10;
-        } else {
-            return 0.0;
-        }
-    }
-
-    private static double calculateVAT(double subtotal,double discount){
-        double  priceAfterDiscount = subtotal - discount;
-        return priceAfterDiscount * 0.12;
-    }
-
-    private static void printReceipt(String customerName, String customerLastName, String itemName, int itemQuantity, double subTotal, double discount, double vat, double total) {
-        System.out.println("\n==============================");
-        System.out.println("         LEXICON CAFE         ");
-        System.out.println("==============================");
-        System.out.printf("Customer  :        %s %s\n", customerName, customerLastName);
-        System.out.printf("Item      :        %s x %d\n", itemName, itemQuantity);
-        System.out.printf("Subtotal  :        %.2f SEK\n", subTotal);
-
-        if (discount > 0){
-            System.out.printf("Discount  :        -%.2f SEK\n", discount);
-        }
-        System.out.printf("VAT       :        %.2f SEK\n", vat);
-        System.out.println("------------------------------");
-        System.out.printf("TOTAL     :        %.2f SEK\n", total);
-        System.out.println("==============================");
-        System.out.println("   Thank you, " + customerName + " " + customerLastName + "!");
-        System.out.println("   See you next time.");
-        System.out.println("==============================");
     }
 
     private static void printEndReport(int dailyTotalCustomers, double dailyTotalRevenue){
