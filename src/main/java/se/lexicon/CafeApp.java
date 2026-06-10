@@ -9,42 +9,57 @@ public class CafeApp {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
+        int dailyTotalCustomers = 0;
+        double dailyTotalRevenue = 0;
 
-        System.out.print("Welcome! What is your Firstname? ");
-        String rawCustomerName = input.nextLine();
+        while (true) {
 
-        System.out.print("And your Lastname? ");
-        String rawCustomerLastName = input.nextLine();
+            System.out.print("Welcome! What is your Firstname? (or type 'done' to close): ");
+            String rawCustomerName = input.nextLine();
 
-        String customerName = rawCustomerName.substring(0,1).toUpperCase() + rawCustomerName.substring(1).toLowerCase();
-        String customerLastName = rawCustomerLastName.substring(0,1).toUpperCase() + rawCustomerLastName.substring(1).toLowerCase();
+            if (rawCustomerName.equalsIgnoreCase("done")) {
+                break;
+            }
 
-        System.out.println("Hi " + customerName + " " + customerLastName + "! Here is our menu:");
+            dailyTotalCustomers++;
 
-        printMenu();
+            System.out.print("And your Lastname? ");
+            String rawCustomerLastName = input.nextLine();
 
-        System.out.print("Enter item number(1-5): ");
-        int itemNumber = input.nextInt();
-        input.nextLine();
+            String customerName = rawCustomerName.substring(0, 1).toUpperCase() + rawCustomerName.substring(1).toLowerCase();
+            String customerLastName = rawCustomerLastName.substring(0, 1).toUpperCase() + rawCustomerLastName.substring(1).toLowerCase();
 
-        System.out.print("How many? ");
-        int itemQuantity = input.nextInt();
-        input.nextLine();
+            System.out.println("Hi " + customerName + " " + customerLastName + "! Here is our menu:");
 
-        System.out.print("Loyalty member? (yes/no): ");
-        String loyalty = input.nextLine();
+            printMenu();
 
-        String itemName = ITEM_NAMES[itemNumber - 1];
-        double unitPrice = ITEM_PRICES[itemNumber - 1];
+            System.out.print("Enter item number(1-5): ");
+            int itemNumber = input.nextInt();
+            input.nextLine();
 
-        boolean isMember = loyalty.equalsIgnoreCase("yes");
+            System.out.print("How many? ");
+            int itemQuantity = input.nextInt();
+            input.nextLine();
 
-        double subTotal = calculateSubtotal(unitPrice, itemQuantity);
-        double discount = calculateDiscount(subTotal, isMember);
-        double vat = calculateVAT(subTotal, discount);
-        double total = subTotal - discount + vat;
+            System.out.print("Loyalty member? (yes/no): ");
+            String loyalty = input.nextLine();
 
-        printReceipt(customerName, customerLastName, itemName, itemQuantity, subTotal, discount, vat, total);
+            String itemName = ITEM_NAMES[itemNumber - 1];
+            double unitPrice = ITEM_PRICES[itemNumber - 1];
+
+            boolean isMember = loyalty.equalsIgnoreCase("yes");
+
+            double subTotal = calculateSubtotal(unitPrice, itemQuantity);
+            double discount = calculateDiscount(subTotal, isMember);
+            double vat = calculateVAT(subTotal, discount);
+            double total = subTotal - discount + vat;
+
+            dailyTotalRevenue = dailyTotalRevenue + total;
+
+            printReceipt(customerName, customerLastName, itemName, itemQuantity, subTotal, discount, vat, total);
+        }
+
+        printEndReport(dailyTotalCustomers, dailyTotalRevenue);
 
         input.close();
     }
@@ -81,23 +96,31 @@ public class CafeApp {
     }
 
     private static void printReceipt(String customerName, String customerLastName, String itemName, int itemQuantity, double subTotal, double discount, double vat, double total) {
+        System.out.println("\n==============================");
+        System.out.println("         LEXICON CAFE         ");
         System.out.println("==============================");
-        System.out.println("         Lexicon Cafe         ");
-        System.out.println("==============================");
-        System.out.println("Customer:         " + customerName + " " + customerLastName);
-        System.out.println("Item    :         " + itemName + " x " + itemQuantity);
-        System.out.println("Subtotal:         " + subTotal + " SEK");
+        System.out.printf("Customer  :        %s %s\n", customerName, customerLastName);
+        System.out.printf("Item      :        %s x %d\n", itemName, itemQuantity);
+        System.out.printf("Subtotal  :        %.2f SEK\n", subTotal);
 
         if (discount > 0){
-            System.out.println("Discount:        -" + discount + " SEK");
+            System.out.printf("Discount  :        -%.2f SEK\n", discount);
         }
-
-        System.out.println("VAT     :         " + vat + " SEK");
+        System.out.printf("VAT       :        %.2f SEK\n", vat);
         System.out.println("------------------------------");
-        System.out.println("Total   :         " + total + " SEK");
+        System.out.printf("TOTAL     :        %.2f SEK\n", total);
         System.out.println("==============================");
-        System.out.println("      Thank you " + customerName + " " + customerLastName + "  ");
-        System.out.println("      See you next time.      ");
+        System.out.println("   Thank you, " + customerName + " " + customerLastName + "!");
+        System.out.println("   See you next time.");
+        System.out.println("==============================");
+    }
+
+    private static void printEndReport(int dailyTotalCustomers, double dailyTotalRevenue){
+        System.out.println("\n==============================");
+        System.out.println("      END OF DAY REPORT       ");
+        System.out.println("==============================");
+        System.out.println("Customers served : " + dailyTotalCustomers);
+        System.out.printf("Total revenue    : %.2f SEK\n", dailyTotalRevenue);
         System.out.println("==============================");
     }
 }
