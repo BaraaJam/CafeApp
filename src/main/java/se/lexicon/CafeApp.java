@@ -33,56 +33,11 @@ public class CafeApp {
 
             printMenu();
 
-            int itemNumber = 0;
-            int itemQuantity = 0;
-            String loyalty = "";
-
-            while (true){
-                try {
-                    System.out.print("Enter item number(1-" + ITEM_NAMES.length + ")");
-                    itemNumber = input.nextInt();
-                    input.nextLine();
-
-                    if (itemNumber >= 1 && itemNumber <= ITEM_NAMES.length) {
-                        break;
-                    } else {
-                        System.out.println("Error: Invalid choice. Please pick a number between (1-" + ITEM_NAMES.length + ")");
-                    }
-                } catch (java.util.InputMismatchException e){
-                    System.out.println("Error: That is not a valid number. Try again!");
-                    input.nextLine();
-                }
-            }
+            int itemNumber = getValidItemNumber(input);
+            int itemQuantity = getValidQuantity(input);
+            String loyalty = getValidLoyaltyStatus(input);
 
 
-            while (true){
-                try {
-                    System.out.print("How many? ");
-                    itemQuantity = input.nextInt();
-                    input.nextLine();
-
-                    if (itemQuantity > 0) {
-                        break;
-                    } else {
-                        System.out.println("Error: Quantity must be 1 or more.");
-                    }
-                } catch (java.util.InputMismatchException e){
-                    System.out.println("Error: That is not a valid number. Try again!");
-                    input.nextLine();
-                }
-            }
-
-            while (true){
-                System.out.print("Loyalty member? (yes/no): ");
-                loyalty = input.nextLine();
-
-                if (loyalty.equalsIgnoreCase("yes") || loyalty.equalsIgnoreCase("no")) {
-                    break;
-                } else {
-                    System.out.println("Error: Please type exactly 'yes' or 'no'.");
-                }
-
-            }
 
             String itemName = ITEM_NAMES[itemNumber - 1];
             double unitPrice = ITEM_PRICES[itemNumber - 1];
@@ -114,6 +69,58 @@ public class CafeApp {
         }
 
         System.out.println("==============================");
+    }
+
+    private static int getValidItemNumber(Scanner input){
+        while (true){
+            try {
+                System.out.print("Enter item number(1-" + ITEM_NAMES.length + "): ");
+                int itemNumber = input.nextInt();
+                input.nextLine();
+
+                if (itemNumber >= 1 && itemNumber <= ITEM_NAMES.length) {
+                    return itemNumber;
+                } else {
+                    System.out.println("Error: Invalid choice. Please pick a number between (1-" + ITEM_NAMES.length + ")");
+                }
+            } catch (java.util.InputMismatchException e){
+                System.out.println("Error: That is not a valid number. Try again!");
+                input.nextLine();
+            }
+        }
+    }
+
+    private static int getValidQuantity(Scanner input) {
+        while (true) {
+            try {
+                System.out.print("How many? ");
+                int quantity = input.nextInt();
+                input.nextLine();
+
+                if (quantity > 0) {
+                    return quantity;
+                } else {
+                    System.out.println("Error: Quantity must be 1 or more.");
+                }
+            } catch (java.util.InputMismatchException e) {
+                System.out.println("Error: That is not a valid number. Try again!");
+                input.nextLine();
+            }
+        }
+    }
+
+    private static String getValidLoyaltyStatus(Scanner input){
+        while (true){
+            System.out.print("Loyalty member? (yes/no): ");
+            String loyalty = input.nextLine();
+
+            if (loyalty.equalsIgnoreCase("yes") || loyalty.equalsIgnoreCase("no")) {
+                return loyalty;
+            } else {
+                System.out.println("Error: Please type exactly 'yes' or 'no'.");
+            }
+
+        }
     }
 
     private static double calculateSubtotal(double unitPrice,int itemQuantity){
