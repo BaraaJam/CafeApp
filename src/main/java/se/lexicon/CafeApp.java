@@ -33,27 +33,34 @@ public class CafeApp {
 
             printMenu();
 
-            int itemNumber = getValidItemNumber(input);
-            int itemQuantity = getValidQuantity(input);
             String loyalty = getValidLoyaltyStatus(input);
-
-
-
-            String itemName = ITEM_NAMES[itemNumber - 1];
-            double unitPrice = ITEM_PRICES[itemNumber - 1];
-
             boolean isMember = loyalty.equalsIgnoreCase("yes");
 
-            Order currentOrder = new Order(customerName, customerLastName, itemName, itemQuantity, unitPrice, isMember);
+            Order currentOrder = new Order(customerName, customerLastName, isMember);
+
+            while (true) {
+                int itemNumber = getValidItemNumber(input);
+
+                if (itemNumber == 0) {
+                    break;
+                }
+
+                int itemQuantity = getValidQuantity(input);
+
+                String itemName = ITEM_NAMES[itemNumber - 1];
+                double unitPrice = ITEM_PRICES[itemNumber - 1];
+
+                LineItem newItem = new LineItem(itemName, unitPrice, itemQuantity);
+                System.out.println(newItem.getItemName() + " x " +newItem.getUnitQuantity() + " added.");
+                currentOrder.addItem(newItem);
+            }
 
             currentOrder.printReceipt();
-
             dailyTotalRevenue += currentOrder.getTotal();
 
         }
 
         printEndReport(dailyTotalCustomers, dailyTotalRevenue);
-
         input.close();
     }
 
@@ -72,11 +79,11 @@ public class CafeApp {
     private static int getValidItemNumber(Scanner input){
         while (true){
             try {
-                System.out.print("Enter item number(1-" + ITEM_NAMES.length + "): ");
+                System.out.print("Enter item number(1-" + ITEM_NAMES.length + ", or 0 to finish): ");
                 int itemNumber = input.nextInt();
                 input.nextLine();
 
-                if (itemNumber >= 1 && itemNumber <= ITEM_NAMES.length) {
+                if (itemNumber >= 0 && itemNumber <= ITEM_NAMES.length) {
                     return itemNumber;
                 } else {
                     System.out.println("Error: Invalid choice. Please pick a number between (1-" + ITEM_NAMES.length + ")");

@@ -1,24 +1,30 @@
 package se.lexicon;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class Order {
     private final String customerName;
     private final String customerLastName;
-    private final String itemName;
-    private final int itemQuantity;
-    private final double unitPrice;
+    private final List<LineItem> items = new ArrayList<>();
     private final boolean isMember;
 
-    public Order(String customerName, String customerLastName, String itemName, int itemQuantity, double unitPrice, boolean isMember){
+    public Order(String customerName, String customerLastName, boolean isMember){
         this.customerName = customerName;
         this.customerLastName = customerLastName;
-        this.itemName = itemName;
-        this.itemQuantity = itemQuantity;
-        this.unitPrice = unitPrice;
         this.isMember = isMember;
     }
 
+    public void addItem(LineItem item){
+        this.items.add(item);
+    }
+
     public double getSubTotal(){
-        return this.unitPrice * this.itemQuantity;
+        double subTotal = 0.0;
+        for (LineItem item : this.items){
+            subTotal += item.getLineTotal();
+        }
+        return subTotal;
     }
 
     public double getDiscount(){
@@ -45,19 +51,26 @@ public class Order {
         System.out.println("\n==============================");
         System.out.println("         LEXICON CAFE         ");
         System.out.println("==============================");
-        System.out.printf("Customer  :        %s %s\n", this.customerName, this.customerLastName);
-        System.out.printf("Item      :        %s x %d\n", this.itemName, this.itemQuantity);
-        System.out.printf("Subtotal  :        %.2f SEK\n", getSubTotal());
+        System.out.printf("Customer :  %s %s\n", this.customerName, this.customerLastName);
+        System.out.println("------------------------------");
+
+        for (LineItem item : this.items){
+            System.out.printf("%-11s x %d    %.2f SEK\n", item.getItemName(), item.getUnitQuantity(), item.getLineTotal());
+        }
+
+        System.out.println("------------------------------");
+        System.out.printf("Subtotal :         %.2f SEK\n", getSubTotal());
 
         if (getDiscount() > 0){
-            System.out.printf("Discount  :        -%.2f SEK\n", getDiscount());
+            System.out.printf("Discount :         -%.2f SEK\n", getDiscount());
         }
-        System.out.printf("VAT       :        %.2f SEK\n", getVAT());
+
+        System.out.printf("VAT      :          %.2f SEK\n", getVAT());
         System.out.println("------------------------------");
-        System.out.printf("TOTAL     :        %.2f SEK\n", getTotal());
+        System.out.printf("TOTAL    :         %.2f SEK\n", getTotal());
         System.out.println("==============================");
-        System.out.println("   Thank you, " + customerName + " " + customerLastName + "!");
-        System.out.println("   See you next time.");
+        System.out.println("    Thank you, " + customerName + " " + customerLastName + "!");
+        System.out.println("      See you next time.");
         System.out.println("==============================");
     }
 
