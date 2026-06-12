@@ -4,8 +4,8 @@ import java.util.Scanner;
 
 public class CafeApp {
 
-    private static final String[] ITEM_NAMES = {"Espresso", "Cappuccino", "Latte", "Croissant", "Sandwich"};
-    private static final double[] ITEM_PRICES = {25.00, 35.00, 40.00, 30.00, 55.00};
+    public static final String[] ITEM_NAMES = {"Espresso", "Cappuccino", "Latte", "Croissant", "Sandwich"};
+    public static final double[] ITEM_PRICES = {25.00, 35.00, 40.00, 30.00, 55.00};
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);

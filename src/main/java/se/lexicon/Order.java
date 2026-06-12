@@ -6,7 +6,7 @@ import java.util.ArrayList;
 public class Order {
     private final String customerName;
     private final String customerLastName;
-    private final List<LineItem> items = new ArrayList<>();
+    public final List<LineItem> items = new ArrayList<>();
     private final boolean isMember;
 
     public Order(String customerName, String customerLastName, boolean isMember){
@@ -72,6 +72,18 @@ public class Order {
         System.out.println("    Thank you, " + customerName + " " + customerLastName + "!");
         System.out.println("      See you next time.");
         System.out.println("==============================");
+    }
+
+    public String getCustomerName() {
+        return this.customerName;
+    }
+
+    public String getCustomerLastName() {
+        return this.customerLastName;
+    }
+
+    public ArrayList<LineItem> getItems() {
+        return (ArrayList<LineItem>) this.items;
     }
 
 }
